@@ -1,0 +1,8 @@
+{
+	"required": true,
+	"package": "macondo.client.mixin",
+	"plugin": "macondo.client.Choice",
+	"compatibilityLevel": "JAVA_21",
+	"client": ["BlockRenderDispatcherMixin", "GlCommandEncoderMixin", "IndigoMixin", "LanguageEntryMixin", "LanguageSelectionListMixin", "LanguageSelectScreenMixin", "LiteralContentsMixin", "LogoRendererMixin", "PanoramaMixin", "PanoramaVeilMixin", "SectionCompilerMixin", "SplashManagerMixin", "SubmitNodeCollectionMixin", "TextureAtlasMixin", "TitleScreenMixin"],
+	"injectors": { "defaultRequire": 1 }
+}

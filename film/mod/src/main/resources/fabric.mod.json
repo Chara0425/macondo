@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"id": "macondo-film",
+	"version": "1.0.0",
+	"name": "马孔多：摄影机",
+	"environment": "client",
+	"mixins": [{ "config": "macondo.film.mixins.json", "environment": "client" }, { "config": "macondo.film.iris.mixins.json", "environment": "client" }],
+	"depends": { "minecraft": "1.21.11" }
+}

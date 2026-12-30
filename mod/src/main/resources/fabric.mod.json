@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "macondo",
+	"version": "1.1.0",
+	"name": "马孔多",
+	"description": "一座从东走到西就过完一百年的镇子，和里面的人、东西、规矩。拿掉这个模组就是原版 Minecraft。",
+	"authors": ["Excels1or and Claude"],
+	"license": ["MIT", "CC-BY-4.0"],
+	"environment": "*",
+	"entrypoints": { "main": ["macondo.Macondo"], "client": ["macondo.client.MacondoClient"] },
+	"mixins": [
+		"macondo.pack.mixins.json",
+		{ "config": "macondo.client.mixins.json", "environment": "client" },
+		{ "config": "macondo.pack.client.mixins.json", "environment": "client" },
+		{ "config": "macondo.people.mixins.json", "environment": "client" }
+	],
+	"depends": { "fabricloader": ">=0.20.0", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*" }
+}

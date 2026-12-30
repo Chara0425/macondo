@@ -1,0 +1,40 @@
+Macondo Launcher 1.0.0（English below）
+
+双击安装（Windows）
+
+1. 先有一个能启动的 Minecraft Java 1.21.11。没有的话，用你的启动器装好，启动一次。原版的、装过 Fabric 或 OptiFine 的都行，只有 Forge、NeoForge 版本的不行。
+2. 把整个压缩包解压出来。直接在压缩包里双击不行。
+3. 双击“双击安装 INSTALL.bat”，按提示选游戏文件夹。电脑弹出“Windows 已保护你的电脑”，就点“更多信息”，再点“仍要运行”。
+4. 打开启动器，选 Macondo Launcher，启动，点 Go to Macondo。一开始是英文，点左下的地球图标换成简体中文。内存给 4 GB 以上。
+
+它会新建一个叫 Macondo Launcher 的版本，你原来的版本、存档和设置都不动。
+材质包 JICKLUS 的作者不许别人转发，所以安装时会从他的 Modrinth 页面现下，要联网。下不下来也能玩。
+用 HMCL 的话，标题画面要是没有“Go to Macondo”，就去这个版本的设置里打开“版本隔离”。
+不想要了：在启动器里删掉这个版本。
+
+
+自己动手装（Mac、Linux，或者双击不管用）
+
+1. 新建一个干净的 1.21.11 Fabric 版本（加载器 0.20.0 或更新），打开它的文件夹。
+2. 把 game 文件夹里面的东西全部拷进去，问要不要替换就选替换。options.txt 会盖掉这个版本原来的设置，所以才要用干净的。
+3. 到 modrinth.com/resourcepack/jicklus 下 JICKLUS，文件名保持 JICKLUS.zip，放进 resourcepacks 文件夹。
+4. 启动，点 Go to Macondo。
+
+
+Double-click (Windows)
+
+1. You need a Minecraft Java 1.21.11 that starts. If you have none, install it with your launcher and start it once. Plain, or with Fabric or OptiFine; a Forge or NeoForge version alone will not do.
+2. Unpack the whole zip. It does not work from inside the zip.
+3. Double-click "双击安装 INSTALL.bat" and choose your game folder. If Windows says it protected your PC, click "More info", then "Run anyway".
+4. Open your launcher, choose Macondo Launcher, start, and click Go to Macondo. Give the game 4 GB of memory or more.
+HMCL: if there is no "Go to Macondo" on the title screen, switch on the isolation of this version in its settings.
+
+It makes a new version called Macondo Launcher. Your other versions, worlds and settings are not touched. The resource pack JICKLUS may not be passed on by others, so it is fetched from its author's Modrinth page while installing. Without it everything works too.
+To remove it, delete that version in your launcher.
+
+By hand (Mac, Linux)
+
+1. Make a fresh Fabric 1.21.11 version (loader 0.20.0 or later) and open its folder.
+2. Copy everything from the folder "game" into it and let it replace what is there.
+3. Fetch JICKLUS from modrinth.com/resourcepack/jicklus , keep the name JICKLUS.zip and put it into resourcepacks.
+4. Start, and click Go to Macondo.

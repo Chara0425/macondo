@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "macondo_launcher",
+	"version": "1.0.0",
+	"name": "Macondo Launcher",
+	"description": "The title screen leads to Macondo and nowhere else. The map is inside.",
+	"authors": ["Excels1or and Claude"],
+	"license": ["MIT", "CC-BY-4.0"],
+	"environment": "client",
+	"entrypoints": { "client": ["macondo.launcher.Meadow"] },
+	"mixins": [{ "config": "macondo.launcher.mixins.json", "environment": "client" }, { "config": "macondo.launcher.sodium.mixins.json", "environment": "client" }],
+	"depends": { "fabricloader": ">=0.20.0", "minecraft": "1.21.11", "java": ">=21", "macondo": "*", "fabric-api": "*" }
+}

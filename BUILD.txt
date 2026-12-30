@@ -1,0 +1,86 @@
+怎么重新生成马孔多的地图和模组
+
+只能在 Windows 上生成。需要：Python 3 和 requirements.txt 里的包、JDK 21、Gradle 9。
+招牌用的几款字体（Rockwell、Bodoni、Bernard、Playbill、Stencil、Goudy Stout、Old English）是 Microsoft Office 带的，没有就用 Times 粗体顶上，字的样子会不一样。
+下载的东西和中间文件都放在一个工作文件夹里，用环境变量 MACONDO_WORK 指定，不指定就是这个文件夹里的 work。游戏文件夹（.minecraft）用环境变量 MACONDO_MC 指定。
+
+1. python prepare.py [版本文件夹] [java.exe]
+   只用跑一次。从装好的 1.21.11 里取方块资料、模型、贴图和中文字形，再做出还没有镇子的地面。两个参数不写，就用 D:\PCL\.minecraft\versions\1.21.11-OptiFine_J9 和官方启动器自带的 Java。
+2. python build_all.py <要写出的那份存档，比如 D:\tmp\马孔多> --assets
+   盖镇子，写出存档。这个文件夹如果已经是一份马孔多，会先整个删掉重写；里面是别的东西就不动它，直接停下。
+   模组要用的模型、贴图、声音、文字和配方写进 MACONDO_WORK\generated。以后没改过模型和声音，可以不带 --assets。
+3. 在 mod 文件夹里运行 gradle build
+   模组出在 MACONDO_WORK\mod\libs。
+4. python light.py <第 2 步的存档> <算好光照以后放哪儿>
+   让游戏自己开一个没有窗口的服务器，把每一块地的光照算好，大约两分钟。脚本会替你写 eula=true，也就是同意 Minecraft 的 EULA。不做这一步也能玩，第一次走到哪儿就在哪儿卡一下。
+5. python install_pcl.py <.minecraft 文件夹> <放 Fabric 库的文件夹> <放 模组、材质包、光影、马孔多 的文件夹>
+   在 PCL 里新建 1.21.11-Macondo，从 1.21.11-OptiFine_J9 拷设置和光影，原来的版本不动。已经装过一次的话，先把 1.21.11-Macondo\saves\马孔多 移走，它不会去盖掉那份存档。
+   Fabric 的库一共八个，都从 https://maven.fabricmc.net/ 下载：asm、asm-analysis、asm-commons、asm-tree、asm-util（都是 9.10.1）、sponge-mixin 0.17.5+mixin.0.8.7、intermediary 1.21.11、fabric-loader 0.20.1。
+
+仓库外面还要的东西
+
+有几步会用到仓库文件夹旁边（上一层）的几个文件夹，里面放：
+光影：Macondo Light 1.2.zip。自己做的话，到作者 EminGT 的网站 complementary.dev 或他的 CurseForge 页面找 ComplementaryShaders_v4.7.2.zip，再运行 python shader\make.py <它> <Macondo Light 1.2.zip>。发布页里也有做好的。
+材质包：JICKLUS.zip（modrinth.com/resourcepack/jicklus）和 Better Bushy Leaves 5.0 fixed for 1.21.11.zip。后一个就是发布页里的 Better-Bushy-Leaves-5.0-fixed-1.21.11.zip，把名字改成这样。
+模组：macondo 的 jar、Fabric API 的 jar、OptiFabric-2.2.16+mc1.21.11.jar。只有 install_pcl.py 和拍片要用。
+马孔多：第 4 步算好光照的存档。只有拍片和打包要用。
+prepare.py、install_pcl.py 和 launcher\install.py 都从一个装好的 1.21.11-OptiFine_J9 起步，要先启动过一次。
+
+文件
+
+build_all.py
+  总入口。
+prepare.py
+  第一次的准备。
+light.py
+  算光照。
+install_pcl.py
+  装进 PCL。
+
+macondo
+  生成器。zone_ 开头的是一个个街区，props_ 开头的是家具，people 和 west_people 这些是人。
+  es.json 是招牌的西班牙语，中文到西语。es.py 管怎么用它。
+  lines.json 是台词，lore.json 是一部分家具的说明，splashes.txt 是标题画面上的黄字。
+  clicks.py 是右键的反应，mechanics.py 是天色、太阳和地名，rules.py 是地图规则。
+  objects.py 把摆设收进方块，catalog.py 和 catalog_table.py 是家具包。
+  crowd.py 是人物，stock.py 是箱子和桶里的东西，modpack.py 写模型和贴图。
+
+  启动器那一版的三种语言：
+  quotes.py 是带 * 的原句、结尾四句和书店那本《出处》的三种文字。
+  en.json、es_words.json 是镇上所有文字的英文和西班牙文，en_items.json、es_items.json 是物品名和说明，splashes_en.txt、splashes_es.txt 是标题画面上的黄字。
+  tongues.py 把它们写成模组读的文件，简体、繁体、文言归中文，各种西班牙语归西班牙文，其余归英文。title.py 画三种文字的副标题。
+
+mod
+  模组的 Java 源码（Fabric Loom），现在是 1.1.0。client 里的 Tongue.java 管三种语言。
+
+launcher
+  “Macondo Launcher”那一版。按这个顺序：
+  1. shop_book.py <马孔多存档> <拷到哪儿> 把地图拷一份，在书店里放上那本《出处》。放到 MACONDO_WORK\launcher_map，或者用环境变量 MACONDO_MAP 指定。
+  2. 先编好 mod，再把 Sodium 和 Iris 的两个 jar 放进 MACONDO_WORK\film\iris，在这个文件夹里运行 gradle build。模组出在 MACONDO_WORK\launcher\libs。
+     src 里：Road.java 第一次点“去马孔多”时把地图铺出来，TitleScreenMixin.java 是标题画面，sodium 那几个让镇上的家具在 Sodium 和 Iris 里也能画出来，Meadow.java 把草坡侧面铺成草、把土路压暗一点，跟 OptiFine 里看到的一样，Zoom.java 是按住 C 放大。
+  3. pack.py <放 材质包、光影 的文件夹> <macondo-1.1.0.jar> <macondo-launcher-1.0.0.jar> <放到哪儿> 打出 .mrpack 和 Windows 双击安装的 .zip，要联网。
+     notice.txt 是包里的说明，by_hand.txt 是安装步骤，setup 里是双击安装用的脚本。
+  4. install.py <.minecraft 文件夹> <放 Fabric 库的文件夹> <.mrpack> [版本名] 把包装进 PCL，当成一个新版本，别的版本不动。
+
+shader
+  make.py 从 Complementary 4.7.2 做出 Macondo Light。
+  water.glsl 是水面，beams.glsl 是光束，lensWater.glsl 是镜头上的水。
+  film_photon.py 把 Photon 1.4 的画质拧到头，出一份只给拍片用的 Photon Film.zip。
+
+film
+  拍宣传片用的。先设好环境变量 MACONDO_WORK，另外还要 Python 包 av，八个 Fabric 库放进 MACONDO_WORK\fab\lib。然后按这个顺序：
+  1. mod 是摄影机，单独一个小模组，玩的时候不用装。gradle build 出在 MACONDO_WORK\film\mod\libs。
+  2. film.py setup 准备一个单独的游戏文件夹。
+     宣传片是用 Iris 拍的：先把 Sodium 0.8.14、Iris 1.10.8、Photonics 0.3.4、Mod Menu 17.0.1、Text Placeholder API 2.8.2 五个模组（都在 modrinth.com）放进 MACONDO_WORK\film\iris，
+     再编好 launcher（它让 Sodium 画得出镇上的家具），设环境变量 FILM_GAME=gamei，然后 setup，Photon Film.zip 放进 film\gamei\shaderpacks，拍的时候写 shader=Photon Film.zip。
+     不设 FILM_GAME 就是 OptiFine 加 Macondo Light，跟玩的时候一样。
+     setup 之前先把出镜的人放进 MACONDO_WORK\film\me：skin.png 是皮肤（手臂四格宽的那种），cape.png 是披风，用 cape.py 画。extras.py 把这两张做成一个只给拍片用的小材质包，顺便把雨点溅起的亮蓝方块换成浅色。
+  3. shots.py 定镜头。镜头表在 shots_list.py，取景靠 town.py 和 eye.py。
+  4. grow.py 算镇子怎么长出来，takes.py 列出要拍的，acting.py 是出镜那个人的动作。镇上的人在片子里的动作写在 mod 的 Lively.java 里。
+  5. film.py take 拍。游戏由 desk.py 开在一个看不见的桌面上，不会抢鼠标和键盘。用 Photon Film 拍 4K 要 7.6 GB 显存，一秒两张多。
+  6. 片尾的飓风是 gust 那一条，写在 mod 的 Whirl.java 里：照着图里结尾那阵风，从河对岸看整座镇子。
+  7. score.py 作曲，sound.py 混音。
+  8. cut.py 剪。edit_book.py 是宣传片，edit_slow.py 是慢版。
+  9. phone.py 压出手机小份。
+  10. nine.py 做朋友圈九宫格：先用 film.py still 按 2880x2880 拍九张，它负责压字和缩小。
+  facts.py 数镇上有多少人、多少句话、多少件东西。

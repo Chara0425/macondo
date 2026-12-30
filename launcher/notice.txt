@@ -1,0 +1,48 @@
+Macondo Launcher 1.0.0
+Minecraft Java 1.21.11，Fabric
+English below
+
+点“去马孔多”就进镇子。第一次点会先把镇子盖好，要等几秒。
+语言：默认英文，标题画面点地球图标可以换。镇上的对话、界面和物品名有英文、西班牙文、简体中文三种，在列表最上面，带星号。繁体和文言用简体，各种西班牙语用西班牙文，其他语言用英文；原版自己的部分照你选的来。
+镇子弄坏了：退出游戏，把这个版本 saves 文件夹里的 Macondo 删掉，再点一次“去马孔多”，会重新盖一份新的。
+卡：在“选项”的“视频设置”里点“光影包”，把光影关掉，帧数能高好几倍。只想降一点，在光影包设置里把“光束精细度”调小。
+这不是 Minecraft 官方产品，没有得到 Mojang 或微软的批准，也与他们无关。
+
+里面有什么，是谁做的
+
+马孔多（macondo-1.1.0.jar）和 Macondo Launcher（macondo-launcher-1.0.0.jar）：地图、家具、人物、台词、音乐和三种语言，作者 Excels1or and Claude（Claude 是 AI）。题材来自加西亚·马尔克斯的《百年孤独》，文字是重新写的；只有前面带 * 的二十五句是他书里的原句，二十一句由镇上的人说，四句在羊皮卷的结尾。结尾那四句不管选什么语言都是西班牙语原文，大意和每一句的出处都写在书店那本《出处》里。
+材质包 JICKLUS：作者 Jack。没有放在包里，由你的启动器或者你自己从作者的 Modrinth 页面下载，只供个人使用，不要转发。 modrinth.com/resourcepack/jicklus
+材质包 Better Bushy Leaves 5.0：作者 dronko，MIT 许可。原版的说明文件在 1.21.11 上认不出来，只改了那一个文件。 modrinth.com/resourcepack/MRGNnVDf
+光影 Macondo Light 1.2：由 Complementary Shaders 4.7.2 修改而来，原作者 EminGT，基于 Capt Tatsu 的 BSL Shaders。许可原样留在光影包里。它在这个整合包里出了任何问题，都由整合包的作者负责，请不要去找原作者。
+Fabric API（FabricMC，Apache-2.0 许可）、Sodium（CaffeineMC，PolyForm Shield 1.0.0 许可）、Iris（IrisShaders，LGPL-3.0 许可，源码在 github.com/IrisShaders/Iris）：原版文件，没有改过。
+Iris 里带着 glsl-transformer（douira，AGPL-3.0 许可，源码在 github.com/IrisShaders/glsl-transformer）、ANTLR 4（BSD 许可）和 jcpp（Apache-2.0 许可）。
+双击安装的包里还有 Fabric Loader（Apache-2.0 许可）、Mixin（MIT 许可）、intermediary（CC0）和 ASM（BSD 许可）。用到的许可全文在“许可”文件夹。
+我们自己做的部分：程序是 MIT，地图、文字、音乐、模型和贴图是 CC BY 4.0，署名 Excels1or and Claude。带 * 的二十五句原文不在内，权利属于作者的继承人。
+
+
+Macondo Launcher 1.0.0
+Minecraft Java 1.21.11, Fabric
+
+"Go to Macondo" takes you into the town. The first time it is built first, which takes a few seconds.
+Language: English to begin with. The globe on the title screen opens the list; the three languages with a star are the ones the town itself speaks: English, Spanish and Chinese. In any other language the game's own menus follow your choice and the town keeps to English.
+If you break the town: quit, delete the folder "Macondo" in this version's saves folder, and go to Macondo again. You get a new one.
+If it is slow: Options, Video Settings, Shader Packs, and switch the shaders off.
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+
+What is inside, and whose it is
+
+Macondo and Macondo Launcher: map, furniture, people, words and music by Excels1or and Claude (Claude is an AI), after Gabriel García Márquez's "One Hundred Years of Solitude". The words are new, except the twenty-five lines marked *, twenty-one spoken in the town and four at the end of the parchments: those are his own. The four at the end are in his Spanish whatever language you choose; the book "Sources" in the bookshop says what they mean and where each line comes from.
+Resource pack JICKLUS by Jack: not inside. Your launcher or you yourself fetch it from the author's page. For personal use, please do not pass it on. modrinth.com/resourcepack/jicklus
+Resource pack Better Bushy Leaves 5.0 by dronko, MIT licence, one file mended for 1.21.11. modrinth.com/resourcepack/MRGNnVDf
+Shaders Macondo Light 1.2: a changed version of Complementary Shaders 4.7.2 by EminGT, based on BSL Shaders by Capt Tatsu; the licence is in the pack. Any problem it causes here is the responsibility of the author of this modpack. Please do not turn to EminGT.
+Fabric API (FabricMC, Apache-2.0), Sodium (CaffeineMC, PolyForm Shield 1.0.0), Iris (IrisShaders, LGPL-3.0, source at github.com/IrisShaders/Iris): unchanged.
+Iris contains glsl-transformer (douira, AGPL-3.0, source at github.com/IrisShaders/glsl-transformer), ANTLR 4 (BSD) and jcpp (Apache-2.0).
+The package that installs itself also holds Fabric Loader (Apache-2.0), Mixin (MIT), intermediary (CC0) and ASM (BSD). The full texts are in the folder of licences.
+Our own part: programs MIT; map, texts, music, models and textures CC BY 4.0, credit Excels1or and Claude. The twenty-five lines marked * are not included; the rights belong to the author's heirs.
+
+
+Better Bushy Leaves: MIT licence
+Copyright (c) dronko
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

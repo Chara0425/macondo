@@ -1,0 +1,18 @@
+// The mod "macondo-launcher": the title screen leads to Macondo and nowhere else, with the map inside, and the town for players who draw with Sodium and Iris. Needs the mod "macondo".
+plugins { id 'net.fabricmc.fabric-loom-remap' version '1.17.21' }
+def work = System.getenv('MACONDO_WORK') ?: "$projectDir/../work"
+layout.buildDirectory = file("$work/launcher")
+base { archivesName = 'macondo-launcher' }
+loom { splitEnvironmentSourceSets(); mods { "macondo-launcher" { sourceSet sourceSets.main; sourceSet sourceSets.client } } }
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modCompileOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	modCompileOnly files("$work/mod/libs/macondo-1.1.0.jar", "$work/film/iris/iris-fabric-1.10.8+mc1.21.11.jar", "$work/film/iris/sodium-fabric-0.8.14+mc1.21.11.jar")
+}
+// the copy made by shop_book.py
+def map = System.getenv('MACONDO_MAP') ?: "$work/launcher_map"
+processResources { from(map) { into 'map'; exclude 'session.lock' } }
+tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = 'UTF-8' }
+java { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }

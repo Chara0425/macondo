@@ -1,0 +1,14 @@
+// The camera of the trailer, a mod of its own: nobody needs it to play. It lets the game draw picture after picture at an exact step of time and sends them to film.py.
+plugins { id 'net.fabricmc.fabric-loom-remap' version '1.17.21' }
+def work = System.getenv('MACONDO_WORK') ?: "$projectDir/../../work"
+layout.buildDirectory = file("$work/film/mod")
+base { archivesName = 'macondo-film' }
+loom { splitEnvironmentSourceSets(); mods { "macondo-film" { sourceSet sourceSets.main; sourceSet sourceSets.client } } }
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modCompileOnly files("$work/mod/libs/macondo-1.1.0.jar")
+}
+tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = 'UTF-8' }
+java { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }

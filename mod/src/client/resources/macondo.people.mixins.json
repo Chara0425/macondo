@@ -1,0 +1,1 @@
+{"required":true,"package":"macondo.client.people.mixin","compatibilityLevel":"JAVA_21","client":["RenderSectionMixin","EntityRenderDispatcherMixin"],"injectors":{"defaultRequire":1}}

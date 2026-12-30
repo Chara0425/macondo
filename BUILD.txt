@@ -81,6 +81,6 @@ film
   6. 片尾的飓风是 gust 那一条，写在 mod 的 Whirl.java 里：照着图里结尾那阵风，从河对岸看整座镇子。
   7. score.py 作曲，sound.py 混音。
   8. cut.py 剪。edit_book.py 是宣传片，edit_slow.py 是慢版。
-  9. phone.py 压出手机小份。
+  9. phone.py 压出手机小份。cover.py 做 B站的两张封面：先让它写出机位，用 film.py still 拍，再压字。
   10. nine.py 做朋友圈九宫格：先用 film.py still 按 2880x2880 拍九张，它负责压字和缩小。
   facts.py 数镇上有多少人、多少句话、多少件东西。

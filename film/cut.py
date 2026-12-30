@@ -6,10 +6,11 @@ Everything is measured in the units of a 3840 x 2160 picture and in frames (60 a
 import functools, importlib, math, os, sys
 from concurrent.futures import ProcessPoolExecutor
 import av, numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFilter, ImageFont
 WORK = os.environ['MACONDO_WORK']; HOME = os.path.join(WORK, 'film'); TAKES = os.environ.get('TAKES', os.path.join(HOME, 'takes')); FPS, BEAT, BAR = 60, 36, 144
 BLACK = r'C:\Windows\Fonts\NotoSansSC-VF.ttf'; SERIF = r'C:\Windows\Fonts\NotoSerifSC-VF.ttf'
-SUN, PAPER, WINE, INK, TEAL, ROSE = '#FFC928', '#FFF4DC', '#8E1B1B', '#1B0F0A', '#1FA59A', '#FF5E7E'
+ITALIC = r'C:\Windows\Fonts\CALISTI.TTF'
+SUN, PAPER, WINE, INK, TEAL, ROSE = '#FFC928', '#FFF4DC', '#8E1B1B', '#1B0F0A', '#1FA59A', '#FF5E7E'; CREAM, STRAW, GOLD = '#FFF9EA', '#F6E0AC', '#E9BE64'
 
 
 # ---------------------------------------------------------------- letters
@@ -40,11 +41,43 @@ def plain(text, size, fill=PAPER, weight=500, face=SERIF, track=0):
     s = m.filter(ImageFilter.MaxFilter(2 * (size // 40) + 1)).filter(ImageFilter.GaussianBlur(size / 11)).point(lambda v: min(255, int(v * 1.9))); o = Image.new('RGBA', im.size, '#000000'); o.putalpha(s); im.putalpha(m); o.alpha_composite(im); return o
 
 
-def over(pic, im, x, y, s, k, alpha=1.):
-    """Lays im with its middle at (x, y), s times as big, on the array pic whose scale is k."""
-    w, h = max(1, round(im.width * s * k)), max(1, round(im.height * s * k)); q = im.resize((w, h), Image.BICUBIC if s * k > .6 else Image.LANCZOS) if (w, h) != im.size else im; a = np.asarray(q, np.float32); X, Y = round(x * k - w / 2), round(y * k - h / 2); H, W = pic.shape[:2]
+TIGHT = {'，': .50, '：': .56, '》': .60}                                         # full-width signs carry half a square of nothing on one side
+
+
+@functools.lru_cache(64)
+def row(text, size, weight=600, track=0, fill=CREAM, face=SERIF, low=None):
+    """A line of a book: signs set close, a faint shadow, no rim. fill runs down to low when given. Its own margin is size on every side."""
+    f = font(size, weight, face) if weight else ImageFont.truetype(face, size); a, b = f.getmetrics(); x, xs = 0., []
+    for c in text: x -= .5 * size if c == '《' else 0; xs.append(x); x += f.getlength(c) * TIGHT.get(c, 1) + (min(track, 4) if '!' < c < '\u0250' else track)
+    if text[0] == '《': xs = [v + .02 * size for v in xs]
+    m = Image.new('L', (int(x - track + 2 * size), a + b + 2 * size)); d = ImageDraw.Draw(m)
+    for c, q in zip(text, xs): d.text((size + q, size), c, 255, f)
+    n, wide, near = (np.asarray(i, np.float32) / 255 for i in (m, m.filter(ImageFilter.GaussianBlur(size * .30)), m.filter(ImageFilter.GaussianBlur(size * .045)))); dark = 1 - (1 - np.clip(wide * .9, 0, .45)) * (1 - np.clip(near * 1.1, 0, .45)); al = n + dark * (1 - n)
+    c0, c1 = (np.array(ImageColor.getrgb(c), np.float32) for c in (fill, low or fill)); g = np.clip((np.arange(m.height) - size - .22 * a) / (.86 * a), 0, 1)[:, None, None]; o = np.zeros(n.shape + (4,), np.float32); o[..., :3] = (c0 * (1 - g) + c1 * g) * (n / np.maximum(al, 1e-4))[..., None]; o[..., 3] = al * 255; return Image.fromarray(o.clip(0, 255).astype(np.uint8), 'RGBA')
+
+
+@functools.lru_cache(8)
+def corner(w, h, side, top, reach=1900):
+    """How much a corner is darkened: from nothing at the height top to full at the lower edge (top < 0: at the upper edge, from the height -top), most on that side."""
+    k = w / 3840; y = np.arange(h) / k; x = np.arange(w) / k; x = 3840 - x if side == 'r' else x; g = np.clip((y - top) / (2160 - top), 0, 1) if top > 0 else np.clip((-top - y) / -top, 0, 1); g = g * g * (3 - 2 * g); r = np.nonzero(g)[0]; r = slice(r[0], r[-1] + 1); return r, (g[r, None] * (.30 + .70 * np.exp(-(x / reach) ** 2))[None])[..., None].astype(np.float32)
+
+
+def shade(pic, side, top, deep, reach=1900):
+    r, m = corner(pic.shape[1], pic.shape[0], side, top, reach); pic[r] = (pic[r] * (1 - deep * m) + .5).astype(np.uint8)
+
+
+@functools.lru_cache(32)
+def rule(length, wide=6):
+    """The gold line beside a name, with the same faint shadow as the letters."""
+    p = 48; m = Image.new('L', (wide + 2 * p, length + 2 * p)); m.paste(255, (p, p, p + wide, p + length)); s = m.filter(ImageFilter.GaussianBlur(9)).point(lambda v: min(150, v * 2)); o = Image.new('RGBA', m.size, '#000000'); o.putalpha(s); g = Image.new('RGBA', m.size, GOLD); g.putalpha(m); o.alpha_composite(g); return o
+
+
+def over(pic, im, x, y, s, k, alpha=1., wipe=1.):
+    """Lays im with its middle at (x, y), s times as big, on the array pic whose scale is k. wipe < 1: only its beginning is there yet, with a soft edge."""
+    w, h = max(1, round(im.width * s * k)), max(1, round(im.height * s * k)); q = im.resize((w, h), Image.BICUBIC if s * k > .6 else Image.LANCZOS) if (w, h) != im.size else im; a = np.array(q, np.float32); X, Y = round(x * k - w / 2), round(y * k - h / 2); H, W = pic.shape[:2]
     x0, y0, x1, y1 = max(X, 0), max(Y, 0), min(X + w, W), min(Y + h, H)
     if x0 >= x1 or y0 >= y1: return
+    if wipe < 1: a[..., 3] *= np.clip((wipe * 1.3 - np.arange(w) / w) / .3, 0, 1)
     a = a[y0 - Y:y1 - Y, x0 - X:x1 - X]; m = a[..., 3:] * (alpha / 255); b = pic[y0:y1, x0:x1]; b[...] = (b * (1 - m) + a[..., :3] * m + .5).astype(np.uint8)
 
 
@@ -63,6 +96,21 @@ class Caption:
         if not self.start <= n < self.end: return
         t = n - self.start; s, a = self.move(t, self.end - n); im = (plain if self.quiet else words)(self.text(t) if callable(self.text) else self.text, self.size, **self.look); j = self.shake * math.exp(-t / 5); u = math.exp(-t / 5)
         over(pic, im, self.at[0] + j * math.sin(t * 2.7) + self.slide[0] * u, self.at[1] + j * math.cos(t * 3.9) + self.slide[1] * u, s, k, a)
+
+
+def eased(t, a, b): t = min(1, max(0, (t - a) / (b - a))); return 1 - (1 - t) ** 3
+
+
+class Name:
+    """What is seen, low in a corner like the heading of a chapter: a gold rule, the name, the same in Spanish. side = l or r, deep = how much the corner is darkened behind it."""
+    def __init__(self, start, end, text, spanish, side='l', deep=.55): self.start, self.end, self.text, self.spanish, self.side, self.deep = start, end, text, spanish, side, deep
+
+    def draw(self, pic, n, k):
+        if not self.start <= n < self.end: return
+        t = (n - self.start + 1) * (1.5 if self.end - self.start < 64 else 1); out = min(1, (self.end - n) / 9); left = self.side == 'l'; shade(pic, self.side, 1360, self.deep * eased(t, 0, 12) * out)
+        h = round(250 * eased(t, 0, 12)); over(pic, rule(h), 239 if left else 3840 - 239, 1724 + h / 2, 1, k, out)
+        for im, size, y, a, z in ((row(self.text, 136, 600, 26), 136, 1788, 2, 17), (row(self.spanish, 76, 0, 4, STRAW, ITALIC), 76, 1932, 7, 24)):
+            w = im.width - 2 * size; u = eased(t, a, z); over(pic, im, (300 + w / 2 if left else 3840 - 300 - w / 2) - (1 - u) * (26 if left else -26), y, 1, k, out, u)
 
 
 def runs_to(n, form='{:,}', frames=26):

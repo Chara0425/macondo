@@ -9,7 +9,7 @@ dependencies {
 	mappings loom.officialMojangMappings()
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	modCompileOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-	modCompileOnly files("$work/mod/libs/macondo-1.1.0.jar", "$work/film/iris/iris-fabric-1.10.8+mc1.21.11.jar", "$work/film/iris/sodium-fabric-0.8.14+mc1.21.11.jar")
+	modCompileOnly files("$work/mod/libs/macondo-1.1.1.jar", "$work/film/iris/iris-fabric-1.10.8+mc1.21.11.jar", "$work/film/iris/sodium-fabric-0.8.14+mc1.21.11.jar")
 }
 // the copy made by shop_book.py
 def map = System.getenv('MACONDO_MAP') ?: "$work/launcher_map"

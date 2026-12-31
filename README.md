@@ -18,8 +18,8 @@
 
 到 [Releases](../../releases/latest) 下一个就行，两个里面装的东西一样：
 
-- **Macondo-Launcher-1.0.0-windows.zip**：Windows 双击安装。解压以后双击 `双击安装 INSTALL.bat`，选游戏文件夹，它会新建一个叫 Macondo Launcher 的版本，别的版本不动。要先有一个能启动的 1.21.11。
-- **Macondo-Launcher-1.0.0.mrpack**：整合包。给还能装整合包的启动器，比如 Prism、Modrinth App。
+- **Macondo-Launcher-1.0.1-windows.zip**：Windows 双击安装。解压以后双击 `双击安装 INSTALL.bat`，选游戏文件夹，它会新建一个叫 Macondo Launcher 的版本，别的版本不动。要先有一个能启动的 1.21.11。
+- **Macondo-Launcher-1.0.1.mrpack**：整合包。给还能装整合包的启动器，比如 Prism、Modrinth App。
 
 用 HMCL 的话，标题画面要是没有 Go to Macondo，就去这个版本的设置里打开“版本隔离”。
 
@@ -31,15 +31,15 @@ Releases 里也有拆开的：
 
 | 文件 | 是什么 | 要配什么 |
 |---|---|---|
-| `Macondo-map.zip` | 地图存档，放进 `saves` | 必须装 `macondo-1.1.0.jar`，不然家具和人都不见，一存盘就没了 |
-| `macondo-1.1.0.jar` | 模组：四百多件家具、镇上的人、音乐、天色、三种语言。没有地图也能单独用 | Fabric、[Fabric API](https://modrinth.com/mod/fabric-api)。要跟 Sodium 一起用，就得再装下面那个，不然家具和人画不出来 |
-| `macondo-launcher-1.0.0.jar` | 模组：标题画面只留“去马孔多”，**单人和多人游戏的入口会不见**；地图装在里面；让家具在 Sodium 和 Iris 里也画得出来 | 上面那个模组、[Sodium](https://modrinth.com/mod/sodium)、[Iris](https://modrinth.com/mod/iris) |
+| `Macondo-map.zip` | 地图存档，放进 `saves` | 必须装 `macondo-1.1.1.jar`，不然家具和人都不见，一存盘就没了 |
+| `macondo-1.1.1.jar` | 模组：四百多件家具、镇上的人、音乐、天色、三种语言。没有地图也能单独用 | Fabric、[Fabric API](https://modrinth.com/mod/fabric-api)。要跟 Sodium 一起用，就得再装下面那个，不然家具和人画不出来 |
+| `macondo-launcher-1.0.1.jar` | 模组：标题画面只留“去马孔多”，暂停菜单只留选项和退出，**单人、多人和局域网的入口会不见**；地图装在里面；让家具在 Sodium 和 Iris 里也画得出来 | 上面那个模组、[Sodium](https://modrinth.com/mod/sodium)、[Iris](https://modrinth.com/mod/iris) |
 | `Macondo-Light-1.2.zip` | 光影：重写的水面、光束、反弹光、薄雾 | Iris 或 OptiFine |
 | `Better-Bushy-Leaves-5.0-fixed-1.21.11.zip` | 材质包：蓬松的树叶，[原作者 dronko](https://modrinth.com/resourcepack/MRGNnVDf)，MIT 许可。原版的说明文件 1.21.11 认不出来，只改了那一个 | |
 
 主材质包 [JICKLUS](https://modrinth.com/resourcepack/jicklus) 的作者 Jack 不许别人转发，请到他的页面下。
 
-想用 OptiFine：在 Fabric 1.21.11 的 `mods` 里放 Fabric API、OptiFine 的 jar、[OptiFabric 的 1.21.x 那一支](https://github.com/Kynarain/OptiFabric-Reforged/tree/1.21.x)（`OptiFabric-2.2.16+mc1.21.11.jar`）和 `macondo-1.1.0.jar`，再把地图放进 `saves`。不要装 `macondo-launcher`。
+想用 OptiFine：在 Fabric 1.21.11 的 `mods` 里放 Fabric API、OptiFine 的 jar、[OptiFabric 的 1.21.x 那一支](https://github.com/Kynarain/OptiFabric-Reforged/tree/1.21.x)（`OptiFabric-2.2.16+mc1.21.11.jar`）和 `macondo-1.1.1.jar`，再把地图放进 `saves`。不要装 `macondo-launcher`。
 
 ## 想自己改
 

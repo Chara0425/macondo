@@ -81,5 +81,5 @@ function Install {
     Say '用 HMCL 的话，标题画面要是没有“Go to Macondo”，就去这个版本的设置里打开“版本隔离”。' 'HMCL: if there is no "Go to Macondo" on the title screen, switch on the isolation of this version in its settings.'
 }
 
-Write-Host ''; Say 'Macondo Launcher 1.0.0 安装' 'Macondo Launcher 1.0.0 setup' 'Yellow'; Say '先关掉游戏。用官方启动器的话，把启动器也关掉。' 'Close the game first, and Minecraft''s own launcher too if you use it.'; Write-Host ''
+Write-Host ''; Say 'Macondo Launcher 1.0.1 安装' 'Macondo Launcher 1.0.1 setup' 'Yellow'; Say '先关掉游戏。用官方启动器的话，把启动器也关掉。' 'Close the game first, and Minecraft''s own launcher too if you use it.'; Write-Host ''
 try { Install } catch { Write-Host ''; Say '没有装完。关掉游戏和启动器，再双击一次。还是不行的话，把下面这行发给我们：' 'It is not finished. Close the game and the launcher and run this again. If it still fails, send us this line:' 'Red'; Write-Host "    $($_.Exception.Message)  ($($_.InvocationInfo.ScriptLineNumber))" }

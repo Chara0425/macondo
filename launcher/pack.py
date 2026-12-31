@@ -1,5 +1,5 @@
 """Packs the launcher for other people, twice over, and every part of it by itself.
-python pack.py <folder with 材质包 and 光影> <macondo-1.1.0.jar> <macondo-launcher-1.0.0.jar> <folder the packs go to>
+python pack.py <folder with 材质包 and 光影> <macondo-1.1.1.jar> <macondo-launcher-1.0.1.jar> <folder the packs go to>
 ....mrpack          for launchers that still import modpacks (Prism, Modrinth's own app, HMCL outside mainland China, PCL up to 2.14). What others have made is not inside: the list says where its author offers it, and the launcher fetches it from there.
 ...-windows.zip   with INSTALL.bat to double-click, for everybody else: since 20 October 2026 PCL, HMCL and PCL CE install no modpacks in mainland China. Holds everything whose licence lets it be handed on, Fabric's own files too; JICKLUS is not among it, setup/install.ps1 fetches it from its author's page. The folder game can also be copied by hand.
 parts\\          the map, the two mods, the shaders and the leaves, one file each."""
@@ -11,7 +11,7 @@ import sys
 import urllib.request
 import zipfile
 
-GOODS, TOWN, JAR, OUT = sys.argv[1:5]; NAME, VERSION, LOADER = 'Macondo-Launcher', '1.0.0', '0.20.1'; CDN = 'https://cdn.modrinth.com/data/'; HERE = os.path.dirname(os.path.abspath(__file__))
+GOODS, TOWN, JAR, OUT = sys.argv[1:5]; NAME, VERSION, LOADER = 'Macondo-Launcher', '1.0.1', '0.20.1'; CDN = 'https://cdn.modrinth.com/data/'; HERE = os.path.dirname(os.path.abspath(__file__))
 FROM_AUTHORS = [('mods/fabric-api-0.141.7+1.21.11.jar', 'P7dR8mSH/versions/aBAd8A8F/fabric-api-0.141.7%2B1.21.11.jar'), ('mods/sodium-fabric-0.8.14+mc1.21.11.jar', 'AANobbMI/versions/rkdTcxoT/sodium-fabric-0.8.14%2Bmc1.21.11.jar'),
                 ('mods/iris-fabric-1.10.8+mc1.21.11.jar', 'YL57xq9U/versions/ka9PDlsN/iris-fabric-1.10.8%2Bmc1.21.11.jar'), ('resourcepacks/JICKLUS.zip', 'E4PmmlqX/versions/ZFJ0cqI1/JICKLUS.zip')]
 COPY = 'game/'; BUSHY, LIGHT = 'Better Bushy Leaves 5.0 fixed for 1.21.11.zip', 'Macondo Light 1.2.zip'
@@ -44,7 +44,7 @@ def leaves():
 
 def own(z, to):
     """What is ours or was changed by us, and the settings."""
-    z.write(TOWN, to + 'mods/macondo-1.1.0.jar', zipfile.ZIP_STORED); z.write(JAR, to + 'mods/macondo-launcher-1.0.0.jar', zipfile.ZIP_STORED)
+    z.write(TOWN, to + 'mods/macondo-1.1.1.jar', zipfile.ZIP_STORED); z.write(JAR, to + 'mods/macondo-launcher-1.0.1.jar', zipfile.ZIP_STORED)
     z.writestr(to + 'resourcepacks/' + BUSHY, leaves(), zipfile.ZIP_STORED); z.write(os.path.join(GOODS, '光影', LIGHT), to + 'shaderpacks/' + LIGHT, zipfile.ZIP_STORED)
     z.writestr(to + 'config/iris.properties', f'enableShaders=true\nshaderPack={LIGHT}\ndisableUpdateMessage=true\nmaxShadowRenderDistance=32\n'); z.writestr(to + 'options.txt', ''.join(f'{k}:{v}\n' for k, v in OPTIONS.items()))
 
@@ -57,15 +57,15 @@ def fabric():
     return d, files
 
 
-MAP = '''把 Macondo 文件夹放进存档文件夹 saves。必须装 macondo-1.1.0.jar 和 Fabric API：没有它们，家具和人都不见，一存盘就没了。
-Put the folder Macondo into saves. It needs macondo-1.1.0.jar and Fabric API: without them all furniture and people are lost as soon as the world is saved.
+MAP = '''把 Macondo 文件夹放进存档文件夹 saves。必须装 macondo-1.1.1.jar 和 Fabric API：没有它们，家具和人都不见，一存盘就没了。
+Put the folder Macondo into saves. It needs macondo-1.1.1.jar and Fabric API: without them all furniture and people are lost as soon as the world is saved.
 Excels1or and Claude, CC BY 4.0。带 * 的二十五句是马尔克斯的原文，不在内。Not the twenty-five lines marked *: those are García Márquez's own.
 '''
 
 
 def parts(to):
     os.makedirs(to, exist_ok=True); copy = lambda a, n: open(os.path.join(to, n), 'wb').write(open(a, 'rb').read())
-    copy(TOWN, 'macondo-1.1.0.jar'); copy(JAR, 'macondo-launcher-1.0.0.jar'); copy(os.path.join(GOODS, '光影', LIGHT), 'Macondo-Light-1.2.zip'); open(os.path.join(to, 'Better-Bushy-Leaves-5.0-fixed-1.21.11.zip'), 'wb').write(leaves())
+    copy(TOWN, 'macondo-1.1.1.jar'); copy(JAR, 'macondo-launcher-1.0.1.jar'); copy(os.path.join(GOODS, '光影', LIGHT), 'Macondo-Light-1.2.zip'); open(os.path.join(to, 'Better-Bushy-Leaves-5.0-fixed-1.21.11.zip'), 'wb').write(leaves())
     with Plain(os.path.join(to, 'Macondo-map.zip'), 'w', zipfile.ZIP_DEFLATED) as z, zipfile.ZipFile(JAR) as j:
         z.writestr('先看这个 READ FIRST.txt', MAP); [z.writestr('Macondo/' + n[4:], j.read(n)) for n in j.namelist() if n.startswith('map/') and not n.endswith('/')]
 

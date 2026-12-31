@@ -1,4 +1,4 @@
-Macondo Launcher 1.0.0
+Macondo Launcher 1.0.1
 Minecraft Java 1.21.11，Fabric
 English below
 
@@ -10,7 +10,7 @@ English below
 
 里面有什么，是谁做的
 
-马孔多（macondo-1.1.0.jar）和 Macondo Launcher（macondo-launcher-1.0.0.jar）：地图、家具、人物、台词、音乐和三种语言，作者 Excels1or and Claude（Claude 是 AI）。题材来自加西亚·马尔克斯的《百年孤独》，文字是重新写的；只有前面带 * 的二十五句是他书里的原句，二十一句由镇上的人说，四句在羊皮卷的结尾。结尾那四句不管选什么语言都是西班牙语原文，大意和每一句的出处都写在书店那本《出处》里。
+马孔多（macondo-1.1.1.jar）和 Macondo Launcher（macondo-launcher-1.0.1.jar）：地图、家具、人物、台词、音乐和三种语言，作者 Excels1or and Claude（Claude 是 AI）。题材来自加西亚·马尔克斯的《百年孤独》，文字是重新写的；只有前面带 * 的二十五句是他书里的原句，二十一句由镇上的人说，四句在羊皮卷的结尾。结尾那四句不管选什么语言都是西班牙语原文，大意和每一句的出处都写在书店那本《出处》里。
 材质包 JICKLUS：作者 Jack。没有放在包里，由你的启动器或者你自己从作者的 Modrinth 页面下载，只供个人使用，不要转发。 modrinth.com/resourcepack/jicklus
 材质包 Better Bushy Leaves 5.0：作者 dronko，MIT 许可。原版的说明文件在 1.21.11 上认不出来，只改了那一个文件。 modrinth.com/resourcepack/MRGNnVDf
 光影 Macondo Light 1.2：由 Complementary Shaders 4.7.2 修改而来，原作者 EminGT，基于 Capt Tatsu 的 BSL Shaders。许可原样留在光影包里。它在这个整合包里出了任何问题，都由整合包的作者负责，请不要去找原作者。
@@ -20,7 +20,7 @@ Iris 里带着 glsl-transformer（douira，AGPL-3.0 许可，源码在 github.co
 我们自己做的部分：程序是 MIT，地图、文字、音乐、模型和贴图是 CC BY 4.0，署名 Excels1or and Claude。带 * 的二十五句原文不在内，权利属于作者的继承人。
 
 
-Macondo Launcher 1.0.0
+Macondo Launcher 1.0.1
 Minecraft Java 1.21.11, Fabric
 
 "Go to Macondo" takes you into the town. The first time it is built first, which takes a few seconds.

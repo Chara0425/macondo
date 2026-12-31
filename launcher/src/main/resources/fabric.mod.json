@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "macondo_launcher",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"name": "Macondo Launcher",
 	"description": "The title screen leads to Macondo and nowhere else. The map is inside.",
 	"authors": ["Excels1or and Claude"],

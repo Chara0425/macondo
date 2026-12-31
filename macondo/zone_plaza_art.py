@@ -524,7 +524,7 @@ class Glass:
                 for i, ch in enumerate(r):
                     if ch in pal: q = (slice(max(0, y + j * k), max(0, y + (j + 1) * k)), slice(max(0, x + i * k), max(0, x + (i + 1) * k))); a[q] = rgb(pal[ch]) * s.g.uniform(.93, 1.07); m[q] = True
             o = m.copy(); o[1:] |= m[:-1]; o[:-1] |= m[1:]; o[:, 1:] |= m[:, :-1]; o[:, :-1] |= m[:, 1:]; a[o & ~m] = lead
-        al = np.full(s.l.shape, 255)
+        al = np.where(np.abs(a - lead).max(-1) < 1, 255, 190)                    # glass lets the sun through, lead does not
         for i in holes: al[(s.l == i) & ~e] = 0
         w = s.w / 2; X = np.abs(s.x + .5 - w)
         if shape == 'lancet': r = s.w * .5; ed = np.where(s.y < r * 1.05, w * np.sqrt(np.clip(1 - ((r * 1.05 - s.y - .5) / (r * 1.05)) ** 2, 0, 1)) ** 1.25, w); al[X > ed] = 0; a[(X > ed - 2.2) & (X <= ed)] = lead

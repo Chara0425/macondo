@@ -51,14 +51,14 @@ macondo
   tongues.py 把它们写成模组读的文件，简体、繁体、文言归中文，各种西班牙语归西班牙文，其余归英文。title.py 画三种文字的副标题。
 
 mod
-  模组的 Java 源码（Fabric Loom），现在是 1.1.0。client 里的 Tongue.java 管三种语言。
+  模组的 Java 源码（Fabric Loom），现在是 1.1.1。client 里的 Tongue.java 管三种语言。
 
 launcher
   “Macondo Launcher”那一版。按这个顺序：
   1. shop_book.py <马孔多存档> <拷到哪儿> 把地图拷一份，在书店里放上那本《出处》。放到 MACONDO_WORK\launcher_map，或者用环境变量 MACONDO_MAP 指定。
   2. 先编好 mod，再把 Sodium 和 Iris 的两个 jar 放进 MACONDO_WORK\film\iris，在这个文件夹里运行 gradle build。模组出在 MACONDO_WORK\launcher\libs。
-     src 里：Road.java 第一次点“去马孔多”时把地图铺出来，TitleScreenMixin.java 是标题画面，sodium 那几个让镇上的家具在 Sodium 和 Iris 里也能画出来，Meadow.java 把草坡侧面铺成草、把土路压暗一点，跟 OptiFine 里看到的一样，Zoom.java 是按住 C 放大。
-  3. pack.py <放 材质包、光影 的文件夹> <macondo-1.1.0.jar> <macondo-launcher-1.0.0.jar> <放到哪儿> 打出 .mrpack 和 Windows 双击安装的 .zip，要联网。
+     src 里：Road.java 第一次点“去马孔多”时把地图铺出来，TitleScreenMixin.java 是标题画面，PauseScreenMixin.java 是暂停菜单，MinecraftMixin.java 和 IconSetMixin.java 是窗口的名字和图标，sodium 那几个让镇上的家具在 Sodium 和 Iris 里也能画出来，Meadow.java 把草坡侧面铺成草、把土路压暗一点，跟 OptiFine 里看到的一样，Zoom.java 是按住 C 放大。
+  3. pack.py <放 材质包、光影 的文件夹> <macondo-1.1.1.jar> <macondo-launcher-1.0.1.jar> <放到哪儿> 打出 .mrpack 和 Windows 双击安装的 .zip，要联网。
      notice.txt 是包里的说明，by_hand.txt 是安装步骤，setup 里是双击安装用的脚本。
   4. install.py <.minecraft 文件夹> <放 Fabric 库的文件夹> <.mrpack> [版本名] 把包装进 PCL，当成一个新版本，别的版本不动。
 

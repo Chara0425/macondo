@@ -12,8 +12,8 @@ More than eight hundred people answer when you speak to them, nearly every house
 
 Take one of these from [Releases](../../releases/latest); what is inside is the same:
 
-- **Macondo-Launcher-1.0.0-windows.zip**: for Windows. Unpack it, double-click `双击安装 INSTALL.bat`, choose your game folder. It makes a new version called Macondo Launcher and touches no other. You need a Minecraft 1.21.11 that starts.
-- **Macondo-Launcher-1.0.0.mrpack**: a modpack for launchers such as Prism or the Modrinth App.
+- **Macondo-Launcher-1.0.1-windows.zip**: for Windows. Unpack it, double-click `双击安装 INSTALL.bat`, choose your game folder. It makes a new version called Macondo Launcher and touches no other. You need a Minecraft 1.21.11 that starts.
+- **Macondo-Launcher-1.0.1.mrpack**: a modpack for launchers such as Prism or the Modrinth App.
 
 HMCL: if there is no Go to Macondo on the title screen, switch on the isolation of this version in its settings.
 
@@ -25,15 +25,15 @@ These are in Releases too:
 
 | File | What it is | What it needs |
 |---|---|---|
-| `Macondo-map.zip` | the world, for `saves` | `macondo-1.1.0.jar`. Without it all furniture and people are lost as soon as the world is saved |
-| `macondo-1.1.0.jar` | mod: over four hundred pieces of furniture, the people, music, the sky, three languages. Works without the map too | Fabric, [Fabric API](https://modrinth.com/mod/fabric-api). Together with Sodium it needs the next one as well, or furniture and people are not drawn |
-| `macondo-launcher-1.0.0.jar` | mod: a title screen that leads to Macondo and **has no single player or multiplayer any more**, the map inside, and the furniture drawn by Sodium and Iris | the mod above, [Sodium](https://modrinth.com/mod/sodium), [Iris](https://modrinth.com/mod/iris) |
+| `Macondo-map.zip` | the world, for `saves` | `macondo-1.1.1.jar`. Without it all furniture and people are lost as soon as the world is saved |
+| `macondo-1.1.1.jar` | mod: over four hundred pieces of furniture, the people, music, the sky, three languages. Works without the map too | Fabric, [Fabric API](https://modrinth.com/mod/fabric-api). Together with Sodium it needs the next one as well, or furniture and people are not drawn |
+| `macondo-launcher-1.0.1.jar` | mod: a title screen that leads to Macondo and a pause menu with the settings and the way out, **no single player, multiplayer or LAN any more**, the map inside, and the furniture drawn by Sodium and Iris | the mod above, [Sodium](https://modrinth.com/mod/sodium), [Iris](https://modrinth.com/mod/iris) |
 | `Macondo-Light-1.2.zip` | shaders: water, shafts of light, bounced light, low mist | Iris or OptiFine |
 | `Better-Bushy-Leaves-5.0-fixed-1.21.11.zip` | resource pack: bushy leaves [by dronko](https://modrinth.com/resourcepack/MRGNnVDf), MIT licence, one file mended for 1.21.11 | |
 
 The main resource pack is [JICKLUS](https://modrinth.com/resourcepack/jicklus) by Jack. It may not be passed on, so please fetch it from its page.
 
-With OptiFine: into the `mods` of a Fabric 1.21.11 put Fabric API, OptiFine's jar, [OptiFabric, the 1.21.x branch](https://github.com/Kynarain/OptiFabric-Reforged/tree/1.21.x) (`OptiFabric-2.2.16+mc1.21.11.jar`) and `macondo-1.1.0.jar`, and the map into `saves`. Leave `macondo-launcher` out.
+With OptiFine: into the `mods` of a Fabric 1.21.11 put Fabric API, OptiFine's jar, [OptiFabric, the 1.21.x branch](https://github.com/Kynarain/OptiFabric-Reforged/tree/1.21.x) (`OptiFabric-2.2.16+mc1.21.11.jar`) and `macondo-1.1.1.jar`, and the map into `saves`. Leave `macondo-launcher` out.
 
 ## Change it
 
